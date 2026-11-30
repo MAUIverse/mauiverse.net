@@ -9,6 +9,7 @@
     "create:toolkit-item": "node scripts/create-toolkit-standup-item.mjs",
     "predev": "npm run generate:authors && npm run fetch:built-with-maui && npm run fetch:maui-contributors && npm run fetch:docs-maui-contributors && npm run fetch:maui-toolkit-contributors && npm run fetch:syncfusion-maui-toolkit-contributors && npm run fetch:mauiverse-website-contributors && npm run fetch:nuget-authors && npm run fetch:maui-releases && npm run fetch:maui-toolkit-releases",
     "dev": "astro dev",
+    "dev:aspire": "astro dev --host 127.0.0.1 --port 4321",
     "start": "astro dev",
     "generate:authors": "node scripts/generate-authors-from-community-contributors.mjs",
     "fetch:built-with-maui": "node scripts/fetch-built-with-maui.mjs",

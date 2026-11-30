@@ -83,6 +83,10 @@ export const authorEntries = [
     displayName: "Charlin Agramonte",
   },
   {
+    key: "Cheesebaron",
+    displayName: "Tomasz Cielecki",
+  },
+  {
     key: "chuvakpavel",
     displayName: "Pavel Chuvak",
   },
