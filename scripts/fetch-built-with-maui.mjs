@@ -11,6 +11,7 @@ const TS_OUTPUT_PATH = resolve(process.cwd(), 'src/data/built-with-maui-apps.gen
 const forceRefresh = /^(1|true|yes)$/i.test(
   process.env.BUILT_WITH_MAUI_SYNC_FORCE_REFRESH ?? ''
 );
+const strictMode = /^(1|true|yes)$/i.test(process.env.BUILT_WITH_MAUI_SYNC_STRICT ?? '');
 
 const FETCH_CONCURRENCY = 6;
 const ICON_CONCURRENCY = 6;
@@ -272,21 +273,35 @@ async function run() {
     return;
   }
 
-  console.log('Fetching built-with-maui app JSON files…');
-  const downloadUrls = await listAppFiles();
-  console.log(`Found ${downloadUrls.length} app JSON files.`);
+  try {
+    console.log('Fetching built-with-maui app JSON files…');
+    const downloadUrls = await listAppFiles();
+    console.log(`Found ${downloadUrls.length} app JSON files.`);
 
-  let apps = await fetchAllApps(downloadUrls);
-  console.log(`Parsed ${apps.length} apps from upstream JSON.`);
+    let apps = await fetchAllApps(downloadUrls);
+    console.log(`Parsed ${apps.length} apps from upstream JSON.`);
+    if (apps.length === 0) {
+      throw new Error('Built with MAUI sync returned zero apps.');
+    }
 
-  console.log('Fetching app store icons…');
-  apps = await fetchAllIcons(apps);
-  const iconCount = apps.filter((a) => a.iconUrl).length;
-  console.log(`Fetched icons for ${iconCount}/${apps.length} apps.`);
+    console.log('Fetching app store icons…');
+    apps = await fetchAllIcons(apps);
+    const iconCount = apps.filter((a) => a.iconUrl).length;
+    console.log(`Fetched icons for ${iconCount}/${apps.length} apps.`);
 
-  await mkdir(dirname(TS_OUTPUT_PATH), { recursive: true });
-  await writeFile(TS_OUTPUT_PATH, buildTsOutput(apps), 'utf8');
-  console.log(`Wrote ${TS_OUTPUT_PATH}`);
+    await mkdir(dirname(TS_OUTPUT_PATH), { recursive: true });
+    await writeFile(TS_OUTPUT_PATH, buildTsOutput(apps), 'utf8');
+    console.log(`Wrote ${TS_OUTPUT_PATH}`);
+  } catch (error) {
+    if (!strictMode && (await hasExistingDataset())) {
+      const reason = error instanceof Error ? error.message : String(error);
+      console.warn(`Built with MAUI sync failed; using existing dataset at ${TS_OUTPUT_PATH}.`);
+      console.warn(`Reason: ${reason}`);
+      return;
+    }
+
+    throw error;
+  }
 }
 
 run().catch((error) => {

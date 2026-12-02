@@ -19,9 +19,11 @@ community-contributors YAML
 
 ## Build-time refresh behavior
 
-`npm run dev` and `npm run build` execute `predev`/`prebuild` scripts that refresh generated datasets.
+`npm run dev` and `npm run build` execute `predev`/`prebuild` scripts that refresh generated datasets. Locally, the Built with MAUI dataset reuses the committed snapshot unless `BUILT_WITH_MAUI_SYNC_FORCE_REFRESH=true` is set.
 
-The repository also has a scheduled workflow that refreshes and commits generated snapshots.
+## Scheduled rebuild
+
+The [Pages deployment workflow](../../.github/workflows/static.yml) runs on every push to `main` and daily at 05:00 UTC, so live data is refreshed and deployed without a commit. CI always forces the Built with MAUI refresh. If an upstream source is unavailable, the build falls back to the committed snapshot in `src/data/*.generated.ts`.
 
 ## CI-first expectation
 

@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Daily rebuild at 05:00 UTC so live data (Built with MAUI, contributors, releases) stays current
+  schedule:
+    - cron: '0 5 * * *'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -42,6 +46,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUILT_WITH_MAUI_SYNC_FORCE_REFRESH: 'true'
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
