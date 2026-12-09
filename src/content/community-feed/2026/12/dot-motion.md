@@ -2,7 +2,7 @@
 title: "Dot Motion: Animations for .NET MAUI"
 link: https://www.horus.com.uy/dot-motion
 description: "Horus Software launches Dot Motion, a free MIT-licensed animation library that adds effects to existing .NET MAUI, Uno Platform, and DrawnUI controls. Border Beam ships first as a traveling edge gradient via an attached property—no control wrappers required."
-date: 2026-12-07
+date: 2026-12-09
 author: HorusSoftwareUY
 contentType: article
 ---
